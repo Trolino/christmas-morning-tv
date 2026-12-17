@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.ChristmasMorningTV" parent="@android:style/Theme.NoTitleBar.Fullscreen">
+        <item name="android:windowBackground">#0A0C18</item>
+        <item name="android:colorBackground">#0A0C18</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+</resources>
