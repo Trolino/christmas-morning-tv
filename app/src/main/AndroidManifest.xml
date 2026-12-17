@@ -47,6 +47,7 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
                 <action android:name="com.javier.christmastv.ACTION_MORNING_WAKE" />
                 <action android:name="com.javier.christmastv.TEST_MORNING_WAKE" />
+                <action android:name="com.javier.christmastv.TEST_60S_WAKE" />
             </intent-filter>
         </receiver>
 
