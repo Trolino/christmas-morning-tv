@@ -23,18 +23,11 @@ import java.util.concurrent.Executors
 class MainActivity : Activity() {
 
     companion object {
-        /**
-         * OTA UPDATE URL (GitHub Pages):
-         * After you push this repo to GitHub and enable GitHub Pages (from /docs),
-         * replace YOUR_GITHUB_USERNAME below with your GitHub username.
-         * Example: "https://javiercarrion.github.io/christmas-morning-tv/"
-         * Leave as-is if you want purely offline mode for now.
-         */
         private const val OTA_BASE_URL = "https://trolino.github.io/christmas-morning-tv/"
         private const val BUNDLED_VERSION = 1
         private const val PREFS_NAME = "christmas_tv_ota"
         private const val KEY_VERSION = "installed_version"
-        private const val OTA_CHECK_INTERVAL_MS = 60L * 60L * 1000L // Check every 60 minutes
+        private const val OTA_CHECK_INTERVAL_MS = 60L * 60L * 1000L
     }
 
     private lateinit var webView: WebView
@@ -52,6 +45,9 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // Arm the daily 6:50:15 AM on-TV auto-launcher
+        MorningWakeReceiver.scheduleNextMorningWake(this)
+
         // Keep Sony TV screen awake during the morning routine
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         hideSystemUi()
@@ -67,7 +63,7 @@ class MainActivity : Activity() {
                 domStorageEnabled = true
                 allowFileAccess = true
                 allowContentAccess = true
-                mediaPlaybackRequiresUserGesture = false // Auto-play lo-fi Christmas carols at 6:50 AM!
+                mediaPlaybackRequiresUserGesture = false
                 cacheMode = WebSettings.LOAD_DEFAULT
                 useWideViewPort = true
                 loadWithOverviewMode = true
@@ -77,7 +73,7 @@ class MainActivity : Activity() {
         setContentView(webView)
         loadBestAvailableDashboard()
 
-        // Start background OTA update check (never slows down startup)
+        // Start background OTA update check
         mainHandler.postDelayed(periodicOtaCheck, 3000L)
     }
 
