@@ -1051,7 +1051,7 @@
 
       const state = {
         day: 25,
-        wakeTimeMode: true,
+        wakeTimeMode: false,
         safeZone: false,
         scanlines: false,
         soundOn: false,
@@ -1759,9 +1759,8 @@
       setInterval(updateClock, 1000);
       if (rafId) cancelAnimationFrame(rafId);
       animateFx();
-    })();
-  
-      // === SONY 55" 4K ANDROID TV PRODUCTION CONTROLLER ===
+
+      // === SONY 55" 4K ANDROID TV PRODUCTION CONTROLLER (INSIDE MAIN IIFE) ===
       (function initAndroidTvMode() {
         const toastEl = document.getElementById('tvRemoteToast');
         let toastTimer = null;
@@ -1783,7 +1782,7 @@
           return 16;
         }
 
-        // Switch to real live clock & today's Luke 2 day
+        // Switch immediately to real live clock & today's Luke 2 day
         state.wakeTimeMode = false;
         let lastAutoDay = getTodayStoryDay();
         setDay(lastAutoDay);
@@ -1798,7 +1797,7 @@
           }
         }, 60000);
 
-        // Auto-start cozy 3-carol lo-fi soundtrack on TV wake (allowed by WebView mediaPlaybackRequiresUserGesture=false)
+        // Auto-start cozy 3-carol lo-fi soundtrack on TV wake
         setTimeout(() => {
           try {
             if (!state.soundOn) {
@@ -1866,7 +1865,8 @@
         });
       })();
 
-    </script>
+    })();
+  </script>
 <div class="tv-remote-toast" id="tvRemoteToast"></div>
   </body>
 </html>

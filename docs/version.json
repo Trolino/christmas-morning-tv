@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "updated": "2026-12-16",
-  "notes": "Initial 9-day Luke 2:4-14 SNES Christmas Morning TV release"
+  "notes": "Fix live clock, auto-detect today's date (Dec 16-25), auto-play music, and Sony D-pad controls"
 }
